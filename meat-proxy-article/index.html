@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Found Out I'm a Bit of Everything</title>
+<meta name="description" content="What happens when we pass AI output along without checking it: meat proxies, reverse centaurs, and why accountability stays with the human.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="I Found Out I'm a Bit of Everything">
+<meta property="og:description" content="What happens when we pass AI output along without checking it, and why accountability stays with the human.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a single reading column, long-form essay, headings in sans, body in serif. */
+:root {
+  --bg: #f6f6f4;
+  --ink: #16191f;
+  --muted: #5d6573;
+  --line: #d9dce2;
+  --accent: #1d4f91;
+  --font-head: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171c;
+    --ink: #e8eaee;
+    --muted: #9aa3b2;
+    --line: #2b313b;
+    --accent: #7fb0f0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171c; --ink: #e8eaee; --muted: #9aa3b2; --line: #2b313b; --accent: #7fb0f0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font-family: var(--font-body); font-size: 20px; line-height: 1.65; padding: 40px 16px 80px; }
+article { max-width: 680px; margin: 0 auto; }
+.kicker { font-family: var(--font-head); font-size: 14px; font-weight: 600; color: var(--accent); margin: 0 0 14px; }
+h1 { font-family: var(--font-head); font-weight: 700; font-size: clamp(32px, 6vw, 46px); line-height: 1.15; margin: 0 0 14px; text-wrap: balance; }
+.sub { font-family: var(--font-head); font-size: 20px; line-height: 1.4; color: var(--muted); margin: 0 0 20px; font-weight: 500; }
+.byline { font-family: var(--font-head); font-size: 14px; color: var(--muted); padding-bottom: 24px; margin-bottom: 32px; border-bottom: 1px solid var(--line); }
+h2 { font-family: var(--font-head); font-weight: 600; font-size: 25px; line-height: 1.3; margin: 40px 0 12px; text-wrap: balance; }
+p { margin: 0 0 20px; }
+ul, ol { margin: 0 0 20px; padding-left: 1.3em; }
+li { margin-bottom: 10px; }
+strong { font-weight: 600; }
+a { color: var(--accent); text-underline-offset: 3px; }
+.sources { font-family: var(--font-head); font-size: 15px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 48px; padding-top: 20px; }
+.sources h2 { font-size: 16px; margin: 0 0 8px; }
+.sources p { margin: 0 0 8px; }
+@media (max-width: 420px) { body { font-size: 18px; } }
+</style>
+</head>
+<body>
+<article>
+  <p class="kicker">AI at work</p>
+  <h1>I Found Out I'm a Bit of Everything</h1>
+  <p class="sub">What happens when we pass AI output along without checking it</p>
+  <p class="byline">By Gilles · CTO, ABRA IT</p>
+
+  <p>A few weeks ago I stopped in the middle of a workday and asked myself what I had actually done in the past hour. The honest answer was less flattering than I expected.</p>
+
+  <p>I had pasted a colleague's question into an AI and forwarded the answer without reading all of it. I had carried output between two models because it felt efficient to let them "review" each other. I had followed a list of steps an AI gave me, steps it could have executed itself. And I had sent a customer a well-written answer I couldn't have explained without the AI.</p>
+
+  <p>I don't do all of this every day. But I've done each of them. It turns out I'm a bit of everything.</p>
+
+  <h2>There's a name for it</h2>
+
+  <p>In August 2026, developer Niklas Gruhn coined the term <strong>meat proxy</strong>: a person who forwards AI-generated text or code without reading, understanding or validating it, acting only as a relay between the AI and the recipient. Thoughtworks Radar describes the cost well: the verification burden moves downstream to the other person, while the sender shirks responsibility for the quality of the work.</p>
+
+  <p>Related ideas follow the same pattern:</p>
+  <ul>
+    <li><strong>Human API:</strong> a person carrying output between two AI systems, adding nothing to either.</li>
+    <li><strong>Reverse centaur</strong> (Cory Doctorow): a centaur has a human head and a machine body. In the reverse version, the machine decides and the human is the one executing.</li>
+    <li><strong>Human-in-the-loop theater</strong> (Thoughtworks): a person appears in the process to approve, but exercises no real judgment.</li>
+    <li><strong>Workslop:</strong> polished AI output with little substance, which someone downstream has to fix.</li>
+  </ul>
+
+  <h2>Why it's dangerous</h2>
+
+  <p><strong>Accountability stays with the human.</strong> When the answer is wrong, the person who sent it owns the consequences, not the model. A human who is in the loop only to approve, without real control, becomes what researchers call an accountability sink: present to absorb the blame, not to steer.</p>
+
+  <p><strong>Confidence is not accuracy.</strong> Models write in an assured tone whether or not they are right. Confidence is a style, not evidence. There is also a risk in handing output from one model to another as a check, because the second model can inherit the first one's framing instead of challenging it.</p>
+
+  <p><strong>People notice.</strong> A customer who realizes they're talking to a relay will ask why they need one.</p>
+
+  <h2>It isn't always laziness</h2>
+
+  <p>This is the part I find most interesting. Sometimes the person in the middle isn't lazy. They're there because they hold something the asker and the asker's AI don't: access to a system, a permission, a dataset. Call that person a <strong>keyholder</strong>.</p>
+
+  <p>The fix isn't "read every response." It's to give the asker's AI the right access, so nobody has to be the pipe. What remains after that is the human part: context nobody wrote down, validation of the result, and accountability when it goes wrong.</p>
+
+  <h2>What we focus on at ABRA</h2>
+
+  <p>We work every day with Microsoft Dynamics 365, Power Platform and Copilot Studio, and customers increasingly ask us to build agents for them. Our view is that building the agent is the easy part. A capable model can draft one, and AI systems that read a company's emails, meetings and files already know a lot about how an organization works.</p>
+
+  <p>What they know is what was written or said. They don't know why the finance team never approves a certain exception, which requirement will change next quarter, or what will break at month-end close. That tacit knowledge, plus testing against real cases, governing cost and permissions, and owning the result in production, is the work of experienced people. It is where we put our time.</p>
+
+  <h2>Three questions before you pass something on</h2>
+
+  <ol>
+    <li><strong>Did I read it?</strong> Not skim it. Read it.</li>
+    <li><strong>Can I explain it without the AI?</strong> If not, I don't yet understand what I'm sending.</li>
+    <li><strong>Did I add something the AI couldn't know?</strong> The customer, the history, what failed last time.</li>
+  </ol>
+
+  <p>And one more, for accountability: if this is wrong, am I willing to say, "That one's mine"?</p>
+
+  <h2>Not against AI</h2>
+
+  <p>I use AI every day and I don't plan to stop. My point is that the human should stay the head. Used that way, AI shortens the road. Passed along unchecked, it turns us into a part of it.</p>
+
+  <div class="sources">
+    <h2>Sources</h2>
+    <p>Niklas Gruhn, "Don't be a meat proxy" (August 2026), cited by <a href="https://simonwillison.net/2026/Aug/3/dont-be-a-meat-proxy/">Simon Willison</a>.</p>
+    <p><a href="https://www.thoughtworks.com/radar/techniques/meat-proxy">Thoughtworks Radar: meat proxy</a>.</p>
+    <p>Cory Doctorow, <em>The Reverse Centaur's Guide to Life After AI</em>.</p>
+    <p><a href="https://unu.edu/article/invisible-handshake-how-we-are-accidentally-teaching-ai-systems-agree-each-other">UNU: The invisible handshake, on passing outputs between AI systems</a>.</p>
+  </div>
+</article>
+</body>
+</html>
