@@ -44,6 +44,7 @@ article { max-width: 680px; margin: 0 auto; }
 .kicker { font-family: var(--font-head); font-size: 14px; font-weight: 600; color: var(--accent); margin: 0 0 14px; }
 h1 { font-family: var(--font-head); font-weight: 700; font-size: clamp(32px, 6vw, 46px); line-height: 1.15; margin: 0 0 14px; text-wrap: balance; }
 .sub { font-family: var(--font-head); font-size: 20px; line-height: 1.4; color: var(--muted); margin: 0 0 20px; font-weight: 500; }
+.lead { font-family: var(--font-head); font-weight: 600; font-size: clamp(24px, 4.6vw, 30px); line-height: 1.3; margin: 0 0 28px; text-wrap: balance; }
 .byline { font-family: var(--font-head); font-size: 14px; color: var(--muted); padding-bottom: 24px; margin-bottom: 32px; border-bottom: 1px solid var(--line); }
 h2 { font-family: var(--font-head); font-weight: 600; font-size: 25px; line-height: 1.3; margin: 40px 0 12px; text-wrap: balance; }
 p { margin: 0 0 20px; }
@@ -64,20 +65,32 @@ a { color: var(--accent); text-underline-offset: 3px; }
   <p class="sub">What happens when we pass AI output along without checking it</p>
   <p class="byline">By Gilles · CTO, ABRA IT</p>
 
-  <p>A few weeks ago I stopped in the middle of a workday and asked myself what I had actually done in the past hour. The honest answer was less flattering than I expected.</p>
+  <p class="lead">Last month I realized I had spent an entire morning as a very expensive copy-paste button.</p>
 
-  <p>I had pasted a colleague's question into an AI and forwarded the answer without reading all of it. I had carried output between two models because it felt efficient to let them "review" each other. I had followed a list of steps an AI gave me, steps it could have executed itself. And I had sent a customer a well-written answer I couldn't have explained without the AI.</p>
+  <p>I stopped in the middle of a workday and asked myself what I had actually done in the past hour. The honest answer was less flattering than I expected.</p>
+
+  <p>I wasn't doing one thing wrong. I was doing five, depending on the hour.</p>
+
+  <h2>Five ways to be the person in the middle</h2>
+
+  <ul>
+    <li><strong>The Meat Proxy.</strong> Someone asks me a question. I paste it into an AI and send the answer back without reading all of it.</li>
+    <li><strong>The Asker.</strong> I ask a colleague something an AI could answer. They ask the AI, and I receive its reply secondhand.</li>
+    <li><strong>The Human API.</strong> I carry output between two AI systems and accept the plan they agreed on, because it sounds reasonable.</li>
+    <li><strong>The Hands.</strong> An AI gives me eleven steps to click through, steps it could have run itself through an API.</li>
+    <li><strong>The Customer Edition.</strong> A customer asks, I forward a polished AI answer under our name, and the customer checks it with their own AI.</li>
+  </ul>
 
   <p>I don't do all of this every day. But I've done each of them. It turns out I'm a bit of everything.</p>
 
   <h2>There's a name for it</h2>
 
-  <p>In August 2026, developer Niklas Gruhn coined the term <strong>meat proxy</strong>: a person who forwards AI-generated text or code without reading, understanding or validating it, acting only as a relay between the AI and the recipient. Thoughtworks Radar describes the cost well: the verification burden moves downstream to the other person, while the sender shirks responsibility for the quality of the work.</p>
+  <p>The first one has a name. In August 2026, developer Niklas Gruhn coined the term <strong>meat proxy</strong>: a person who forwards AI-generated text or code without reading, understanding or validating it, acting only as a relay between the AI and the recipient. Thoughtworks Radar describes the cost well: the verification burden moves downstream to the other person, while the sender shirks responsibility for the quality of the work.</p>
 
-  <p>Related ideas follow the same pattern:</p>
+  <p>The others have close relatives in the vocabulary that has grown around it:</p>
   <ul>
-    <li><strong>Human API:</strong> a person carrying output between two AI systems, adding nothing to either.</li>
-    <li><strong>Reverse centaur</strong> (Cory Doctorow): a centaur has a human head and a machine body. In the reverse version, the machine decides and the human is the one executing.</li>
+    <li><strong>Human API:</strong> a person carrying output between two AI systems, adding nothing to either. Some also call this a middle human or human middleware.</li>
+    <li><strong>Reverse centaur</strong> (Cory Doctorow): a centaur has a human head and a machine body. In the reverse version, the machine decides and the human is the hands that execute. That is the Hands above.</li>
     <li><strong>Human-in-the-loop theater</strong> (Thoughtworks): a person appears in the process to approve, but exercises no real judgment.</li>
     <li><strong>Workslop:</strong> polished AI output with little substance, which someone downstream has to fix.</li>
   </ul>
