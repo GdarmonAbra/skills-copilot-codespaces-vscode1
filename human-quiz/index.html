@@ -128,6 +128,14 @@ p { margin: 0 0 16px; max-width: 65ch; }
 .prize .dose { text-align: start; background: var(--bg); border-radius: 8px; padding: 12px 16px; margin: 0 0 10px; }
 .prize .dose b { display: block; font-size: 14px; color: var(--muted); margin-bottom: 2px; }
 .prize .fine { font-size: 13px; color: var(--muted); margin: 0 auto; }
+.glossary { margin-top: 28px; }
+.glossary h2 { margin-bottom: 6px; }
+.glossary .sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+.glossary dl { margin: 0; display: grid; gap: 14px; }
+.glossary dt { font-weight: 700; }
+.glossary dt bdi { font-family: var(--font-mono); font-size: 15px; color: var(--accent); }
+.glossary dd { margin: 2px 0 0; color: var(--ink); }
+.glossary .origin { color: var(--muted); font-size: 14px; }
 .closer { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); }
 .closer strong { color: var(--ink); }
 .sharetext { margin-top: 8px; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 8px; font-size: 16px; user-select: all; -webkit-user-select: all; }
@@ -193,6 +201,36 @@ p { margin: 0 0 16px; max-width: 65ch; }
     </div>
     <div class="closer">
       <p><strong>מה הפך מאיתנו?</strong> בכל שרשרת כזאת יש חוליה שאפשר להסיר. השאלה היא אם החוליה הזאת היא אתם, והאם מישהו ישים לב.</p>
+    </div>
+    <div class="glossary">
+      <h2>להעשרה: מילון מונחים מהתחום</h2>
+      <p class="sub">המושגים שמופיעים בשאלון, ועוד כמה שנולדו סביבו.</p>
+      <dl>
+        <dt><bdi>Meat Proxy</bdi></dt>
+        <dd>אדם שמעביר פלט של AI הלאה בלי לקרוא, להבין או לבדוק אותו, ומשמש רק צינור בין ה-AI לנמען. <span class="origin">הופיע באוגוסט 2026 בפוסט של המפתח Niklas Gruhn, ומאז הפך לביטוי נפוץ בעולם הטכנולוגיה.</span></dd>
+        <dt><bdi>Human API</bdi></dt>
+        <dd>אדם שמעביר פלט בין שתי מערכות AI, כמו כבל שמחבר ביניהן, בלי להכריע ביניהן. <span class="origin">כינוי לא רשמי. בספרות קוראים לזה גם middle human או human middleware.</span></dd>
+        <dt><bdi>Reverse Centaur</bdi></dt>
+        <dd>הפוך מ-Centaur: AI מקבל את ההחלטות והאדם הוא הידיים שמבצעות אותן. <span class="origin">מושג של Cory Doctorow. ב-Centaur האדם הוא הראש והמכונה היא הגוף. יש מי שהציע במקומו את השם Minotaur, כי "הפוך מ-Centaur" לא מצייר שום תמונה.</span></dd>
+        <dt><bdi>Human-in-the-Loop Theater</bdi></dt>
+        <dd>אדם שמופיע בתהליך כדי לאשר, אבל לא באמת בודק. אישור בלי שיקול דעת. <span class="origin">Thoughtworks Radar משווה את זה ל-Meat Proxy: אצלו הזיוף הוא הכתיבה, ופה הזיוף הוא האישור.</span></dd>
+        <dt><bdi>Workslop</bdi></dt>
+        <dd>תוצר שנוצר ב-AI, נראה מקצועי ואין בו תוכן שימושי, והאחריות לתקן אותו עוברת למי שמקבל אותו. <span class="origin">מושג הקשור לביטוי AI slop. ה-Meat Proxy הוא מי ששולח אותו הלאה.</span></dd>
+        <dt><bdi>Sloppypasta</bdi></dt>
+        <dd>טקסט של AI שהודבק על מישהו כמו שהוא: לא נקרא, לא מעובד ולא התבקש. <span class="origin">שילוב של slop ו-copy-paste.</span></dd>
+        <dt><bdi>Accountability Sink</bdi></dt>
+        <dd>בן אדם שנמצא בתהליך כדי לספוג אשמה כשמשהו משתבש, בלי שיש לו שליטה אמיתית בו. <span class="origin">קרוב לרעיון Moral Crumple Zone מהמחקר על אחריות בין אדם למכונה.</span></dd>
+        <dt><bdi>Automation Bias</bdi></dt>
+        <dd>הנטייה לסמוך על מערכת אוטומטית יותר מדי, ולקבל את הפלט שלה בלי לבדוק. <span class="origin">מושג ותיק מהספרות המקצועית. Meat Proxy הוא גרסה תרבותית שלו.</span></dd>
+        <dt><bdi>Human Tool</bdi></dt>
+        <dd>מודל שבו הסוכן הוא שמוביל, והאדם הוא כלי שהסוכן קורא לו כשחסר לו מידע, הרשאה או החלטה. <span class="origin">מופיע במאמר מ-2026 של חוקרים מאוניברסיטת Tsinghua. זו הצורה המכובדת של מה שהמאמר הזה מתאר בצחוק.</span></dd>
+        <dt><bdi>Cross-Model Review</bdi></dt>
+        <dd>לקחת פלט של מודל אחד ולבקש ממודל אחר למצוא בו שגיאות. <span class="origin">שיטה מקובלת לבקרת איכות. היא עובדת טוב יותר כשהמודל השני מקבל רק את השאלה והתשובה, בלי כל השיחה.</span></dd>
+        <dt><bdi>Work IQ</bdi></dt>
+        <dd>שכבת מידע של Microsoft שנותנת לסוכנים להבין נתוני עבודה של הארגון, כמו מיילים, פגישות וקבצים. <span class="origin">היא מכירה את מה שנכתב או נאמר. מה שאף אחד לא כתב לא נמצא בה.</span></dd>
+        <dt><bdi>Keyholder</bdi></dt>
+        <dd>מי שנמצא בתהליך כי יש לו גישה, הרשאה או כלי שלאחרים אין, ומוסיף בדיקה לפני שהוא מעביר הלאה. <span class="origin">המילה הזאת לא מהתחום. היא נולדה בשיחה שהובילה ליצירת השאלון, כדי להבדיל בין Meat Proxy לבין מי שבאמת חיוני.</span></dd>
+      </dl>
     </div>
   </div>
 </section>
